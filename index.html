@@ -61,12 +61,15 @@ a:focus-visible{outline:2px solid var(--fresh);outline-offset:2px}
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:13px 0;border-bottom:1px dashed var(--rule)}
 .name{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qty{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--muted)}
-.price{font-family:var(--mono);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.price{font-family:var(--mono);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px;grid-row:span 2}
+.when{font-weight:400;font-size:12px;color:var(--muted)}
+.when.none,.buy.none{color:var(--empty)}
 .none{color:var(--empty)}
 .spec{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
 .buy{grid-column:1/-1;margin:0;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .tag{font-family:var(--display);font-weight:700;font-size:12px;line-height:1;padding:4px 7px;border:2px solid currentColor;border-radius:3px;transform:rotate(-4deg);letter-spacing:.06em}
-.tag.used{color:var(--stamp)}
+.tag.used{color:var(--stamp)} .tag.new{color:var(--fresh)}
+.ex{font-family:var(--mono);font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;background:var(--stamp);color:var(--paper)}
 .ver{font-family:var(--mono);font-weight:400;font-size:11px;line-height:1;padding:4px 7px;border:1px solid var(--rule);border-radius:999px;color:var(--muted)}
 .ver.kr{color:var(--fresh);border-color:currentColor}
 </style>
@@ -76,96 +79,109 @@ a:focus-visible{outline:2px solid var(--fresh);outline-offset:2px}
     <h3 class="cat">스마트폰</h3>
     <article class="item">
       <div class="name">아이폰 17 프로 <span class="ver">일본판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">코스믹 오렌지 · 256GB</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">아이폰 듀오 <span class="ver kr">국내판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">블랙 계열 · 512GB</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">Oppo Find X9s Pro <span class="ver">중국판</span> <span class="tag used">중고</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">중국 전용 모델 · 중국롬 유지</p>
-      <p class="buy">구매처 국내 중고 거래</p>
+      <p class="buy">구매처 국내 중고 거래 · 중고</p>
     </article>
     <article class="item">
       <div class="name">Honor Magic8 Pro Air <span class="ver">중국판</span> <span class="tag used">중고</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">블랙 · 16GB+512GB</p>
-      <p class="buy">구매처 시엔위(검수 거래), 배대지 경유</p>
+      <p class="buy">구매처 시엔위(검수 거래), 배대지 경유 · 중고</p>
     </article>
 
     <h3 class="cat">웨어러블</h3>
     <article class="item">
       <div class="name">애플워치 SE 3 <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">42mm</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">애플워치 시리즈 12 <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">티타늄 · 42mm</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">샤오미 AI 글래스 <span class="ver">중국판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">변색 렌즈</p>
-      <p class="buy">구매처 배대지 경유 직구</p>
+      <p class="buy">구매처 배대지 경유 직구 · <span class="none">신품/중고 미입력</span></p>
     </article>
 
     <h3 class="cat">오디오</h3>
     <article class="item">
       <div class="name">홈팟 미니 1세대 <span class="qty">×2</span> <span class="ver">미국판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">옐로</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">샥즈 오픈핏 <span class="ver">중국판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">레드미 버즈 6 프로 <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
 
     <h3 class="cat">홈 · TV</h3>
     <article class="item">
       <div class="name">애플 TV <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">현행 직전 세대</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">애플 TV <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
       <p class="spec">현행 전전 세대</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
 
     <h3 class="cat">촬영</h3>
     <article class="item">
       <div class="name">DJI 네오 1세대 <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">DJI Osmo Pocket 4 크리에이터 콤보</div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when">2026.07 구매</span></div>
       <p class="spec">케어 2년</p>
-      <p class="buy">구매일 2026.07</p>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
 
     <h3 class="cat">컴퓨터 · 네트워크 · 전원</h3>
     <article class="item">
       <div class="name">맥북</div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">샤오미 공유기 BE6500 <span class="qty">×3</span> <span class="ver">중국판</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
     <article class="item">
       <div class="name">샤오미 165W 보조배터리 <span class="ver kr">정발</span></div>
-      <div class="price none">미입력</div>
+      <div class="price"><span class="none">가격 미입력</span><span class="when none">구매일 미입력</span></div>
+      <p class="buy none">구매처 미입력 · 신품/중고 미입력</p>
     </article>
   </section>
 
