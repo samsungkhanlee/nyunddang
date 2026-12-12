@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉸땅 장비 장부</title>
+<meta name="claude:search" content="뉸땅이 직접 사서 쓴 전자제품을 영수증 모양 장부로 정리한 페이지 시안. 보유 중인 제품과 판매·처리한 제품을 구매일, 구매가, 구매처, 신품·중고 여부와 함께 보여 주고 각 줄에서 유튜브나 블로그 리뷰로 이동한다. 내돈내산 제품 목록, 장비 리스트, gear list 형태.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 레이아웃: 회색 책상 위에 놓인 긴 영수증 한 장. 제품 한 줄 = 영수증 한 항목 */
+  --desk:#e6e9e2; --paper:#fbfcf7; --ink:#1b2a24; --muted:#6b7a72; --rule:#c5ccc2;
+  --stamp:#cf3b2b; --fresh:#2752c4; --empty:#a3ada5;
+  --display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --desk:#101512; --paper:#1a221e; --ink:#e8ede6; --muted:#93a198; --rule:#3a4640;
+  --stamp:#f0705f; --fresh:#8aa8ff; --empty:#5e6b63;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --desk:#101512; --paper:#1a221e; --ink:#e8ede6; --muted:#93a198; --rule:#3a4640;
+  --stamp:#f0705f; --fresh:#8aa8ff; --empty:#5e6b63;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding:28px 16px 56px}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--fresh);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.receipt{max-width:760px;margin:0 auto;background:var(--paper);padding:36px 32px 28px;position:relative;
+  box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(0,0,0,.35)}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:radial-gradient(circle at 8px 0,var(--desk) 6px,transparent 6.5px) 0 0/16px 10px repeat-x}
+.receipt::before{top:0}
+.receipt::after{bottom:0;transform:rotate(180deg)}
+.head{text-align:center;display:flex;flex-direction:column;gap:6px;padding-bottom:20px;border-bottom:2px dashed var(--rule)}
+.head h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,8vw,58px);line-height:1.1;margin:0;letter-spacing:-.03em}
+.head p{margin:0;color:var(--muted);font-size:14px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.draft{margin:16px 0 0;font-size:13px;color:var(--stamp);border:1px solid var(--stamp);padding:8px 12px;text-align:left}
+@media (max-width:480px){.receipt{padding:30px 18px 24px}}
+</style>
+<main class="receipt">
+  <header class="head">
+    <h1>뉸땅 장비 장부</h1>
+    <p>직접 사서 쓴 것만 적습니다. 언제, 얼마에, 어디서, 새것인지 중고인지.</p>
+    <div class="meta"><span>NO. 2026-12</span><span>보유 6</span><span>판매·처리 1(예시)</span></div>
+    <p class="draft">시안입니다. "미입력" 칸은 아직 받지 못한 정보이고, 판매·처리 항목은 모양을 보여 주려고 지어낸 예시입니다.</p>
+  </header>
+
+<style>
+.sec{padding-top:26px}
+.sec h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.sec h2 small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1px dashed var(--rule)}
+.name{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--mono);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin:0}
+.facts div{display:flex;gap:6px}
+.facts dt{font-family:var(--mono);font-size:12px;align-self:center}
+.facts dd{margin:0;color:var(--ink)}
+.none{color:var(--empty)!important}
+.tag{font-family:var(--display);font-weight:700;font-size:12px;line-height:1;padding:4px 7px;border:2px solid currentColor;border-radius:3px;transform:rotate(-4deg);letter-spacing:.06em}
+.tag.used{color:var(--stamp)} .tag.new{color:var(--fresh)} .tag.ask{color:var(--empty);transform:none;border-style:dashed}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.links a,.links span{font-size:13px;padding:5px 12px;border:1px solid var(--ink);border-radius:999px;text-decoration:none}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.links span{border:1px dashed var(--empty);color:var(--empty)}
+</style>
+  <section class="sec" aria-labelledby="own">
+    <h2 id="own">보유 중 <small>6 ITEMS</small></h2>
+
+    <article class="item">
+      <div class="name">Oppo Find X9s Pro <span class="tag used">중고</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd class="none">미입력</dd></div>
+        <div><dt>구매처</dt><dd>국내 중고 거래</dd></div>
+        <div><dt>메모</dt><dd>중국 전용 모델, 중국롬 유지</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 글 주소 필요</span></div>
+    </article>
+
+    <article class="item">
+      <div class="name">Honor Magic8 Pro Air <span class="tag used">중고</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd class="none">미입력</dd></div>
+        <div><dt>구매처</dt><dd>시엔위(검수 거래), 배대지 경유</dd></div>
+        <div><dt>메모</dt><dd>16GB+512GB, 블랙</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+
+    <article class="item">
+      <div class="name">아이폰 17 프로 <span class="tag ask">신품/중고?</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd class="none">미입력</dd></div>
+        <div><dt>구매처</dt><dd class="none">미입력</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+
+    <article class="item">
+      <div class="name">아이폰 듀오 <span class="tag ask">신품/중고?</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd class="none">미입력</dd></div>
+        <div><dt>구매처</dt><dd class="none">미입력</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+
+    <article class="item">
+      <div class="name">맥북 <span class="tag ask">신품/중고?</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd class="none">미입력</dd></div>
+        <div><dt>구매처</dt><dd class="none">미입력</dd></div>
+        <div><dt>메모</dt><dd class="none">모델명 미입력</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+
+    <article class="item">
+      <div class="name">DJI Osmo Pocket 4 크리에이터 콤보 <span class="tag ask">신품/중고?</span></div>
+      <div class="price none">미입력</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd>2026.07</dd></div>
+        <div><dt>구매처</dt><dd class="none">미입력</dd></div>
+        <div><dt>메모</dt><dd>케어 2년</dd></div>
+      </dl>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+  </section>
+
+<style>
+.sold .name{text-decoration:line-through;text-decoration-color:var(--muted)}
+.calc{grid-column:1/-1;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:8px 0 2px}
+.calc span:nth-child(even){text-align:right}
+.calc .sum{border-top:1px solid var(--ink);padding-top:4px;font-weight:600}
+.foot{text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:24px}
+</style>
+  <section class="sec sold" aria-labelledby="gone">
+    <h2 id="gone">판매·처리 <small>예시 1건</small></h2>
+
+    <article class="item">
+      <div class="name">예시 제품 (지어낸 값) <span class="tag used">중고</span></div>
+      <div class="price">-350,000</div>
+      <dl class="facts">
+        <div><dt>구매일</dt><dd>2025.09</dd></div>
+        <div><dt>판매일</dt><dd>2026.11</dd></div>
+        <div><dt>사용</dt><dd>14개월</dd></div>
+        <div><dt>처리</dt><dd>중고 판매</dd></div>
+      </dl>
+      <div class="calc">
+        <span>구매가</span><span>1,200,000</span>
+        <span>판매가</span><span>850,000</span>
+        <span class="sum">실사용 비용</span><span class="sum">350,000원 (월 25,000원)</span>
+      </div>
+      <div class="links"><span>유튜브 링크 자리</span><span>블로그 링크 자리</span></div>
+    </article>
+  </section>
+
+  <p class="foot">* * * 광고·협찬 제품은 따로 표시합니다 * * *</p>
+</main>
+</body>
+</html>
